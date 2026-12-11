@@ -112,6 +112,7 @@
 
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
   .split.with-shot{grid-template-columns:300px minmax(0,1fr);gap:56px}
+  .split.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .shot-hero{margin:0}
   .shot-hero img{height:580px;width:auto;max-width:100%;object-fit:contain;object-position:left top}
   figcaption{font-size:13px;color:var(--muted);margin-top:10px}
@@ -121,7 +122,8 @@
   .bullets li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--teal)}
 
   .stats{margin:34px 0 0;border-top:1px solid var(--line)}
-  .stats div{padding:18px 0;border-bottom:1px solid var(--line)}
+  .stats > div{padding:18px 0;border-bottom:1px solid var(--line)}
+  .stats.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
   .stats .n{font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
   .stats .l{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
 
@@ -160,7 +162,8 @@
     .hero{padding-bottom:64px}
     .contact{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px}
     .stack .row{grid-template-columns:1fr;gap:2px}
-    .split,.split.with-shot{grid-template-columns:1fr;gap:32px}
+    .split,.split.with-shot,.split.two{grid-template-columns:1fr;gap:28px}
+    .stats.grid2{grid-template-columns:1fr;gap:0}
     .shot-hero img{height:auto;max-height:520px}
     .work-head{flex-direction:column;align-items:flex-start}
     .work-meta{text-align:left}
@@ -300,7 +303,7 @@
       <figure><img src="kotob-c.jpeg" alt="Hindawi Kotob browse by subject" width="507" height="900" loading="lazy"><figcaption>Browse by subject</figcaption></figure>
     </div>
 
-    <div class="split" style="margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="split two" style="margin-top:40px">
       <p class="body-copy">Hindawi's Arabic reading app for books and magazines. The catalogue is delivered dynamically from the backend rather than shipping inside the app, and every title can be read online or downloaded for offline reading.</p>
       <p class="body-copy">A large and changing catalogue has to stay consistent between what the server serves and what sits on the device, so the reader keeps a title available across sessions and connection states.</p>
     </div>
@@ -327,7 +330,7 @@
       <figure><img src="comics-c.jpeg" alt="Reading a comic in Hindawi Comics" width="620" height="1342" loading="lazy"><figcaption>Reading a comic</figcaption></figure>
     </div>
 
-    <div class="split" style="margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="split two" style="margin-top:40px">
       <p class="body-copy">An Arabic comics reader built on BLoC state management, with REST APIs for content and OAuth for account sign-in. The whole experience is in Arabic, right to left.</p>
       <p class="body-copy">Comics are a different reading problem from books: full-page artwork, short sessions, and a catalogue that has to feel immediate the moment a reader opens a title.</p>
     </div>
@@ -354,11 +357,11 @@
       <figure><img src="profit-c.jpeg" alt="Profit CRM V5 caller ID" width="620" height="1102" loading="lazy"><figcaption>V5 caller ID</figcaption></figure>
     </div>
 
-    <div class="split" style="margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="split two" style="margin-top:40px">
       <p class="body-copy">A client and marketing package management app for sales teams, built in Flutter with Provider and shipped on Android and iOS. I worked across V4 and V5.</p>
       <p class="body-copy">V5 is the version that found its audience. On the same client and package management model, the store numbers moved from 1,000+ downloads on V4 to 10,000+ on V5.</p>
     </div>
-    <div class="stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px">
+    <div class="stats grid2">
       <div><div class="n">1K+</div><div class="l">Profit CRM V4 downloads on Google Play</div></div>
       <div><div class="n">10K+</div><div class="l">Profit CRM V5 downloads on Google Play</div></div>
     </div>

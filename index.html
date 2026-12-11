@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yara Mohamed — Senior Mobile Engineer (Flutter)</title>
+<meta name="description" content="Arabic-first reading apps in Flutter, built for millions of readers and for reading without a connection.">
+<style>
+  :root{
+    --ink:#15181c;
+    --body:#2a2f36;
+    --muted:#5b6169;
+    --teal:#0e5b56;
+    --line:#dfe3e5;
+    --bg:#ffffff;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+  a:hover{border-bottom-color:var(--teal);color:var(--teal)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+
+  .eyebrow{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin:0;
+  }
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* top bar */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:34px 0 14px;border-bottom:1px solid var(--line);
+  }
+
+  /* hero */
+  .hero{padding:0 0 92px}
+  .hero h1{
+    font-size:clamp(54px,12.5vw,132px);
+    line-height:.94;letter-spacing:-.035em;font-weight:800;
+    color:var(--ink);margin:70px 0 0;
+  }
+  .hero .role{
+    color:var(--teal);font-size:clamp(19px,2.4vw,24px);font-weight:600;
+    letter-spacing:-.01em;margin:26px 0 0;
+  }
+  .hero .hair{width:150px;height:2px;background:var(--teal);margin:24px 0 0}
+  .hero .lede{
+    font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:var(--body);
+    max-width:30ch;margin:26px 0 0;
+  }
+  .contact{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px 32px;margin:84px 0 0;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .contact div{display:flex;flex-direction:column;gap:4px}
+  .contact dt{
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;
+  }
+  .contact dd{margin:0;font-size:15px;word-break:break-word}
+
+  /* generic section */
+  section{padding:0 0 88px}
+  .section-head{margin:0 0 30px}
+  .section-head h2{
+    font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.025em;
+    font-weight:800;color:var(--ink);margin:12px 0 0;
+  }
+  p{margin:0 0 18px}
+  .body-copy{max-width:62ch;font-size:17px}
+  .body-copy:last-child{margin-bottom:0}
+
+  /* core stack */
+  .stack{margin:34px 0 0;border-top:1px solid var(--line)}
+  .stack .row{
+    display:grid;grid-template-columns:280px minmax(0,1fr);
+    gap:8px 32px;padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .stack dt{color:var(--muted);font-size:15px}
+  .stack dd{margin:0;font-size:15px;color:var(--body)}
+
+  /* index */
+  .index{margin:40px 0 0;border-top:1px solid var(--line)}
+  .index a{
+    display:flex;gap:18px;align-items:baseline;padding:14px 0;
+    border-bottom:1px solid var(--line);border-top:0;
+  }
+  .index .num{font-size:12px;letter-spacing:.14em;color:var(--muted);min-width:28px}
+  .index .name{font-size:17px;color:var(--ink);font-weight:600}
+
+  /* work */
+  .work{padding:0 0 96px}
+  .work-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:24px;padding-bottom:20px;border-bottom:1px solid var(--line);
+  }
+  .work-head h2{
+    font-size:clamp(34px,6vw,58px);line-height:1;letter-spacing:-.03em;
+    font-weight:800;color:var(--ink);margin:12px 0 0;
+  }
+  .work-head .sub{color:var(--muted);font-size:17px;margin:12px 0 0}
+  .work-meta{text-align:right;color:var(--muted);font-size:15px;line-height:1.5;flex:0 0 auto}
+  .work-meta strong{color:var(--ink);font-weight:600;display:block}
+
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
+  .split.with-shot{grid-template-columns:300px minmax(0,1fr);gap:56px}
+  .shot-hero{margin:0}
+  .shot-hero img{height:580px;width:auto;max-width:100%;object-fit:contain;object-position:left top}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+
+  .bullets{list-style:none;margin:22px 0 0;padding:0}
+  .bullets li{position:relative;padding-left:22px;margin:0 0 10px;font-size:16px}
+  .bullets li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--teal)}
+
+  .stats{margin:34px 0 0;border-top:1px solid var(--line)}
+  .stats div{padding:18px 0;border-bottom:1px solid var(--line)}
+  .stats .n{font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
+  .stats .l{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+  .row3{display:flex;flex-wrap:wrap;gap:24px;margin-top:34px;align-items:flex-end}
+  .row3 figure{margin:0;flex:0 0 auto}
+  .row3 img{height:340px;width:auto;max-width:100%}
+  .row3.small img{height:300px}
+  .row3 figure{display:flex;flex-direction:column}
+  .row3 figcaption{margin-top:10px}
+
+  .band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+  .band dt{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .band dd{margin:6px 0 0;font-size:15px}
+
+  .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:32px}
+  .notes h4{margin:0 0 4px;font-size:15px;color:var(--ink);font-weight:700}
+  .notes p{margin:0;font-size:15px;color:var(--muted)}
+
+  /* open source */
+  .oss{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px}
+  .oss h3{margin:0;font-size:22px;letter-spacing:-.01em;color:var(--ink);font-weight:700}
+  .oss .tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+  .oss .link{margin-top:14px;font-size:14px}
+  .oss ul{list-style:none;margin:0;padding:0}
+  .oss ul li{position:relative;padding-left:20px;font-size:15px;margin-bottom:8px}
+  .oss ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--teal)}
+
+  /* footer */
+  footer{padding:56px 0 72px;border-top:1px solid var(--line)}
+  footer .name{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+  footer .sub{color:var(--muted);margin:10px 0 0}
+  footer .note{font-size:13px;color:var(--muted);margin:34px 0 0;max-width:70ch}
+
+  @media (max-width:860px){
+    .wrap{padding:0 24px}
+    .hero{padding-bottom:64px}
+    .contact{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px}
+    .stack .row{grid-template-columns:1fr;gap:2px}
+    .split,.split.with-shot{grid-template-columns:1fr;gap:32px}
+    .shot-hero img{height:auto;max-height:520px}
+    .work-head{flex-direction:column;align-items:flex-start}
+    .work-meta{text-align:left}
+    .notes{grid-template-columns:1fr}
+    .oss{grid-template-columns:1fr;gap:14px}
+    .row3 img{height:260px}
+    .row3.small img{height:240px}
+    section{padding-bottom:64px}
+    .work{padding-bottom:72px}
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .contact{grid-template-columns:1fr}
+    .row3{gap:18px}
+    .row3 img,.row3.small img{height:200px}
+    .band{grid-template-columns:1fr;gap:16px}
+    .hero h1{margin-top:48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="eyebrow">Portfolio</span>
+    <span class="eyebrow">2026</span>
+  </div>
+
+  <header class="hero">
+    <h1>Yara<br>Mohamed</h1>
+    <p class="role">Senior Mobile Engineer (Flutter)</p>
+    <div class="hair"></div>
+    <p class="lede">Arabic-first reading apps in Flutter, built for millions of readers and for reading without a connection.</p>
+
+    <dl class="contact">
+      <div><dt>Cairo</dt><dd>Cairo, Egypt</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+201098373625">+20 109 837 3625</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:yara94713@gmail.com">yara94713@gmail.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/YaraMohamedd">github.com/YaraMohamedd</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/yara-mohamed-36694a1b4">linkedin.com/in/yara-mohamed-36694a1b4</a></dd></div>
+      <div><dt>Mostaql</dt><dd><a href="https://mostaql.com/u/yaramohamed66">mostaql.com/u/yaramohamed66</a></dd></div>
+    </dl>
+  </header>
+
+  <section id="profile">
+    <div class="section-head">
+      <p class="eyebrow">Profile</p>
+      <h2>Profile</h2>
+    </div>
+    <p class="body-copy">Senior Flutter developer with 5+ years in production mobile apps, most recently three Arabic reading apps at Hindawi Foundation. My work sits where Arabic-first, right-to-left interfaces meet unreliable connections: Booktime has passed 5 million Google Play downloads on an offline-first architecture built around Sqflite caching, audio playback and accessibility reading modes. I take features from state management through REST and Firebase integration to release on both app stores, and I maintain open-source Dart tooling for Arabic text.</p>
+
+    <div class="section-head" style="margin-top:52px">
+      <h2 style="font-size:clamp(22px,3vw,28px);margin-top:0">Core stack</h2>
+    </div>
+    <dl class="stack">
+      <div class="row"><dt>Languages</dt><dd>Flutter, Dart</dd></div>
+      <div class="row"><dt>State &amp; architecture</dt><dd>BLoC, Cubit, Provider, GetX</dd></div>
+      <div class="row"><dt>Data &amp; backend</dt><dd>REST APIs, Firebase (Auth, Firestore, FCM, Analytics, Remote Config), Sqflite, Dio</dd></div>
+      <div class="row"><dt>Platforms &amp; release</dt><dd>Android, iOS, Google Play and App Store release pipelines, Git</dd></div>
+      <div class="row"><dt>Interface</dt><dd>RTL Arabic typography, dark mode, accessibility reading modes, Lottie</dd></div>
+    </dl>
+
+    <nav class="index" aria-label="Selected work">
+      <a href="#booktime"><span class="num">01</span><span class="name">Booktime</span></a>
+      <a href="#kotob"><span class="num">02</span><span class="name">Hindawi Kotob</span></a>
+      <a href="#comics"><span class="num">03</span><span class="name">Hindawi Comics</span></a>
+      <a href="#profit"><span class="num">04</span><span class="name">Profit CRM</span></a>
+      <a href="#open-source"><span class="num">05</span><span class="name">Open source</span></a>
+    </nav>
+  </section>
+
+  <article class="work" id="booktime">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">01 / Reading app</p>
+        <h2>Booktime</h2>
+        <p class="sub">Children's Arabic reading app</p>
+      </div>
+      <p class="work-meta"><strong>Hindawi Foundation</strong>Flutter · iOS &amp; Android</p>
+    </div>
+
+    <div class="split with-shot">
+      <figure class="shot-hero">
+        <img src="booktime-hero.jpeg" alt="Booktime library home screen" width="950" height="2056" loading="lazy">
+        <figcaption>Library home</figcaption>
+      </figure>
+      <div>
+        <p class="body-copy">A children's reading app built around one constraint: a child should be able to open a book whether or not there is a connection. Books are cached locally with Sqflite so a downloaded title opens instantly, and the reader keeps audio, text and layout available offline.</p>
+        <h3 style="font-size:15px;margin:26px 0 0;color:var(--ink)">What I built</h3>
+        <ul class="bullets">
+          <li>Offline-first data layer with Sqflite caching</li>
+          <li>Audio playback and the reader screen</li>
+          <li>Accessibility reading modes and dark mode</li>
+          <li>Releases to Google Play and the App Store</li>
+        </ul>
+        <div class="stats">
+          <div><div class="n">5M+</div><div class="l">Google Play downloads</div></div>
+          <div><div class="n">4.4</div><div class="l">Google Play rating, 18.7K reviews</div></div>
+          <div><div class="n">4.6</div><div class="l">App Store rating</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:64px">
+      <p class="eyebrow">01 / Reading app</p>
+      <h2 style="font-size:clamp(22px,3vw,28px)">Inside the app</h2>
+      <p class="sub" style="color:var(--muted);margin-top:8px">What the build had to get right</p>
+    </div>
+    <div class="row3">
+      <figure><img src="booktime-a.jpeg" alt="Reading offline in Booktime" width="620" height="1342" loading="lazy"><figcaption>Reading offline</figcaption></figure>
+      <figure><img src="booktime-b.jpeg" alt="Browsing series in Booktime" width="620" height="1342" loading="lazy"><figcaption>Browsing series</figcaption></figure>
+      <figure><img src="booktime-c.jpeg" alt="Audio player in Booktime" width="620" height="1342" loading="lazy"><figcaption>Audio player</figcaption></figure>
+    </div>
+    <div class="notes">
+      <div><h4>Offline-first library</h4><p>Downloaded titles open with no connection, cached through Sqflite.</p></div>
+      <div><h4>Audio playback</h4><p>Narrated titles, with a player screen of their own.</p></div>
+      <div><h4>Accessibility reading modes</h4><p>Type and layout options for different readers.</p></div>
+      <div><h4>Dark mode</h4><p>A low-light theme for bedtime reading.</p></div>
+      <div><h4>Social sign-in</h4><p>Google, Apple and Facebook accounts.</p></div>
+      <div><h4>Dual-store release</h4><p>Shipped to Google Play and the App Store.</p></div>
+    </div>
+  </article>
+
+  <article class="work" id="kotob">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">02 / Reading app</p>
+        <h2>Hindawi Kotob</h2>
+        <p class="sub">Arabic book-reading app</p>
+      </div>
+      <p class="work-meta"><strong>Hindawi Foundation</strong>Flutter · iOS &amp; Android</p>
+    </div>
+
+    <div class="row3 small">
+      <figure><img src="kotob-a.jpeg" alt="Hindawi Kotob library" width="507" height="900" loading="lazy"><figcaption>Library</figcaption></figure>
+      <figure><img src="kotob-b.jpeg" alt="Hindawi Kotob search" width="507" height="900" loading="lazy"><figcaption>Search</figcaption></figure>
+      <figure><img src="kotob-c.jpeg" alt="Hindawi Kotob browse by subject" width="507" height="900" loading="lazy"><figcaption>Browse by subject</figcaption></figure>
+    </div>
+
+    <div class="split" style="margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <p class="body-copy">Hindawi's Arabic reading app for books and magazines. The catalogue is delivered dynamically from the backend rather than shipping inside the app, and every title can be read online or downloaded for offline reading.</p>
+      <p class="body-copy">A large and changing catalogue has to stay consistent between what the server serves and what sits on the device, so the reader keeps a title available across sessions and connection states.</p>
+    </div>
+    <dl class="band">
+      <div><dt>Catalogue</dt><dd>Served from the backend</dd></div>
+      <div><dt>Reading</dt><dd>Online, or downloaded per title</dd></div>
+      <div><dt>Platforms</dt><dd>Android and iOS</dd></div>
+    </dl>
+  </article>
+
+  <article class="work" id="comics">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">03 / Reading app</p>
+        <h2>Hindawi Comics</h2>
+        <p class="sub">Arabic comics reader</p>
+      </div>
+      <p class="work-meta"><strong>Hindawi Foundation</strong>Flutter · iOS &amp; Android</p>
+    </div>
+
+    <div class="row3">
+      <figure><img src="comics-a.jpeg" alt="Hindawi Comics home" width="620" height="1342" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="comics-b.jpeg" alt="Hindawi Comics title preview" width="620" height="1342" loading="lazy"><figcaption>Title preview</figcaption></figure>
+      <figure><img src="comics-c.jpeg" alt="Reading a comic in Hindawi Comics" width="620" height="1342" loading="lazy"><figcaption>Reading a comic</figcaption></figure>
+    </div>
+
+    <div class="split" style="margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <p class="body-copy">An Arabic comics reader built on BLoC state management, with REST APIs for content and OAuth for account sign-in. The whole experience is in Arabic, right to left.</p>
+      <p class="body-copy">Comics are a different reading problem from books: full-page artwork, short sessions, and a catalogue that has to feel immediate the moment a reader opens a title.</p>
+    </div>
+    <dl class="band">
+      <div><dt>State</dt><dd>BLoC</dd></div>
+      <div><dt>Content</dt><dd>REST APIs</dd></div>
+      <div><dt>Sign-in</dt><dd>OAuth</dd></div>
+    </dl>
+  </article>
+
+  <article class="work" id="profit">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">04 / Business app</p>
+        <h2>Profit CRM</h2>
+        <p class="sub">Client and marketing management</p>
+      </div>
+      <p class="work-meta"><strong>dotsHub</strong>Flutter · iOS &amp; Android</p>
+    </div>
+
+    <div class="row3">
+      <figure><img src="profit-a.jpeg" alt="Profit CRM V4 leads dashboard" width="620" height="1274" loading="lazy"><figcaption>V4 leads dashboard</figcaption></figure>
+      <figure><img src="profit-b.jpeg" alt="Profit CRM V5 home" width="620" height="1102" loading="lazy"><figcaption>V5 home</figcaption></figure>
+      <figure><img src="profit-c.jpeg" alt="Profit CRM V5 caller ID" width="620" height="1102" loading="lazy"><figcaption>V5 caller ID</figcaption></figure>
+    </div>
+
+    <div class="split" style="margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <p class="body-copy">A client and marketing package management app for sales teams, built in Flutter with Provider and shipped on Android and iOS. I worked across V4 and V5.</p>
+      <p class="body-copy">V5 is the version that found its audience. On the same client and package management model, the store numbers moved from 1,000+ downloads on V4 to 10,000+ on V5.</p>
+    </div>
+    <div class="stats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px">
+      <div><div class="n">1K+</div><div class="l">Profit CRM V4 downloads on Google Play</div></div>
+      <div><div class="n">10K+</div><div class="l">Profit CRM V5 downloads on Google Play</div></div>
+    </div>
+  </article>
+
+  <article class="work" id="open-source">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">05 / Open source</p>
+        <h2>Tools I maintain</h2>
+        <p class="sub">Dart and Flutter work, open on GitHub</p>
+      </div>
+    </div>
+
+    <div class="oss">
+      <div>
+        <p class="tag">Dart package</p>
+        <h3>arabic_kit</h3>
+        <p class="body-copy" style="margin-top:12px">Arabic text handling for Dart: Arabic-Indic digits, text normalisation, and Arabic date and relative-time formatting.</p>
+        <p class="link"><a href="https://github.com/YaraMohamedd/arabic_kit">github.com/YaraMohamedd/arabic_kit</a></p>
+      </div>
+      <ul>
+        <li>Arabic-Indic digit conversion</li>
+        <li>Text normalisation</li>
+        <li>Arabic date and relative-time formatting</li>
+      </ul>
+    </div>
+
+    <div class="oss">
+      <div>
+        <p class="tag">Flutter demo</p>
+        <h3>arabic_reader_demo</h3>
+        <p class="body-copy" style="margin-top:12px">A working Arabic reader in Flutter: cubit state management, a file cache, a right-to-left reader with adjustable type, and a saved reading position.</p>
+        <p class="link"><a href="https://github.com/YaraMohamedd/arabic_reader_demo">github.com/YaraMohamedd/arabic_reader_demo</a></p>
+      </div>
+      <ul>
+        <li>Cubit state management</li>
+        <li>File cache</li>
+        <li>RTL reader, adjustable type</li>
+        <li>Saved reading position</li>
+      </ul>
+    </div>
+  </article>
+
+  <footer id="contact">
+    <p class="name">Yara Mohamed</p>
+    <p class="sub">Senior Mobile Engineer (Flutter) · Cairo, Egypt</p>
+    <dl class="contact">
+      <div><dt>Email</dt><dd><a href="mailto:yara94713@gmail.com">yara94713@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+201098373625">+20 109 837 3625</a></dd></div>
+      <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/YaraMohamedd">github.com/YaraMohamedd</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/yara-mohamed-36694a1b4">linkedin.com/in/yara-mohamed-36694a1b4</a></dd></div>
+      <div><dt>Mostaql</dt><dd><a href="https://mostaql.com/u/yaramohamed66">mostaql.com/u/yaramohamed66</a></dd></div>
+    </dl>
+    <p class="note">Booktime, Hindawi Kotob and Hindawi Comics were built at Hindawi Foundation; Profit CRM at dotsHub. Screenshots are the apps' own store listings.</p>
+  </footer>
+
+</div>
+</body>
+</html>
